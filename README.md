@@ -4,6 +4,8 @@
 
 **[Try the English demo](https://lau2026.github.io/trimquote/en/)** · [中文版](https://lau2026.github.io/trimquote/zh/) · [How to check PDF bleed](https://lau2026.github.io/trimquote/en/pdf-bleed-checker/)
 
+[Watch the 20-second demo](https://lau2026.github.io/trimquote/media/TrimQuote-demo-en.mp4) · [Research report in Chinese](https://lau2026.github.io/trimquote/research/) · [Source data (CSV)](research/evidence.csv)
+
 [![TrimQuote showing the A5 Flower Market flyer with insufficient bleed and text near the cut](preview-en.png)](https://lau2026.github.io/trimquote/en/)
 
 ## Try it with the sample flyer
@@ -30,3 +32,7 @@ To report a problem, [open an issue](https://github.com/lau2026/trimquote/issues
 ## 中文版
 
 [打开中文检稿台](https://lau2026.github.io/trimquote/zh/)。用内置 A5 传单试试「辅助线」与「裁后效果」，调整修稿工时后生成客户确认单。界面与确认单可分别选语言。示例费率只用于体验，正式报价前请在「计价设置」保存门店费率。
+
+[打开交互式调研报告](https://lau2026.github.io/trimquote/research/) · [查看 34 条公开线索](research/evidence.csv) · [观看 20 秒英文演示](https://lau2026.github.io/trimquote/media/TrimQuote-demo-en.mp4)
+
+研究覆盖 2026 年 11 月 30 日至 12 月 29 日。线索来自 Reddit、GitHub、Hacker News 和 𝕏，包含求助、功能需求及相邻问题。34 条线索不等同于 34 位付费客户。报告可按平台和主题筛选，并导出 CSV。

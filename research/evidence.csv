@@ -1,0 +1,35 @@
+﻿来源,日期（Reddit 沿用页面日期，其他为北京时间）,主题或作者,证据性质,主分类,转述,原始链接,公开索引检索页
+𝕏,2026-12-29 19:39,'@mamesodate,分辨率,画质与输出,首本 Kindle 纸书封面在电脑上清晰，到手校样却粗糙，作者怀疑交付 PDF 的分辨率不足。,https://x.com/mamesodate/status/2137876267852800260,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E8%A7%A3%E5%83%8F%E5%BA%A6
+𝕏,2026-12-28 21:18,'@as3_sakura,回顾,出血与裁切,回忆过去曾抱怨 Canva 稿没有出血、用 RGB，眼下又遇到生成式 AI 稿。仅发帖时间在窗内。,https://x.com/as3_sakura/status/2137538610446709173,https://search.yahoo.co.jp/realtime/search?p=Canva+%E5%A1%97%E3%82%8A%E8%B6%B3%E3%81%97
+𝕏,2026-12-28 19:41,'@km_ha_imasita,分辨率,画质与输出,希望别人别再用奇怪的分辨率交稿。背景不详。,https://x.com/km_ha_imasita/status/2137514183788986573,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E8%A7%A3%E5%83%8F%E5%BA%A6
+𝕏,2026-12-28 16:04,'@Meiko_Chuo,分辨率,画质与输出,分辨率有误须重新交稿，身在外面难以处理。,https://x.com/Meiko_Chuo/status/2137459659606995297,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E8%A7%A3%E5%83%8F%E5%BA%A6
+𝕏,2026-12-27 22:39,'@kanarimo3,分辨率,画质与输出,交稿前才发现没调整分辨率，勉强补救后仍担心结果。,https://x.com/kanarimo3/status/2137196590964293957,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E8%A7%A3%E5%83%8F%E5%BA%A6
+GitHub,2026-12-27 17:09,munusshih/p5.book#25,故障报告,出血与裁切,同样的出血设定，页面全部栅格化时不再写入裁切框与出血框。缺框需跟纸张尺寸和画面一起看。,https://github.com/munusshih/p5.book/issues/25,
+𝕏,2026-12-24 09:53,'@tatsuya1970,出血,出血与裁切,在 Canva 找不到裁切标记和出血选项。,https://x.com/tatsuya1970/status/2135916714445672718,https://search.yahoo.co.jp/realtime/search?p=Canva+%E5%A1%97%E3%82%8A%E8%B6%B3%E3%81%97
+GitHub,2026-12-24 08:29,TylerVigario/press#495,功能需求,出血与裁切,培训手册封面需在厚纸上印到边，当前工作流把成品边附近的墨色视作错误，需另设印厂规则。,https://github.com/TylerVigario/press/issues/495,
+GitHub,2026-12-23 11:22,OpenPrinting/libcupsfilters#558,故障报告,出血与裁切,报告纸张偏移造成约 1 mm 白边，PDF 多一个链接可能导致处理管线提前裁掉出血。原稿检查覆盖不了打印驱动。,https://github.com/OpenPrinting/libcupsfilters/issues/558,
+GitHub,2026-12-22 23:17,storytold/designcraft#4839,代码推断,出血与裁切,作者读代码推断透明度拼合可能令出血区域变白，明确未运行步骤。作为测试情形，未计作实际损失。,https://github.com/storytold/designcraft/issues/4839,
+𝕏,2026-12-22 18:30,'@jocasta_works,规则差异,出血与裁切,说明 Graphic 和 Printpac 对 Canva 裁切标记与出血勾选要求相反。属经验分享，非用户投诉。,https://x.com/jocasta_works/status/2135322072347738529,https://search.yahoo.co.jp/realtime/search?p=Canva+%E5%A1%97%E3%82%8A%E8%B6%B3%E3%81%97
+Reddit,2026-12-22,画面在 Canva 居中，印出来却多次偏移,直接反馈,出血与裁切,用户多次收到略微偏心的成品，评论指出机械走纸或校准也可能带来偏差，仅检查源文件无法确定原因。,https://www.reddit.com/r/canva/comments/1yr6y1p/centering_images_in_canva/,
+𝕏,2026-12-21 23:20,'@teisprint,印厂提醒,交稿流程,提醒交稿有问题或引发加价、赶不上活动交付。属商家提示，非用户投诉。,https://x.com/teisprint/status/2135032568399704388,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E4%B8%8D%E5%82%99+%E5%89%B2%E5%A2%97
+Reddit,2026-12-20,缩小试印正常，放大后文字和插图消失,相邻问题,画质与输出,用户用两种 PDF 设置试印海报仍在放大时丢失文字和插图，文件尺寸与出血检查无法排除驱动、图层或渲染问题。,https://www.reddit.com/r/graphic_design/comments/1yprn4e/print_issues_advice/,
+𝕏,2026-12-19 23:27,'@shanghaihoneybe,等待,修稿费用,抱怨午间交的稿还没检查完，发现加急查稿另收费。未说明购买。,https://x.com/shanghaihoneybe/status/2134309673126048241,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E3%83%87%E3%83%BC%E3%82%BF%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF+%E6%96%99%E9%87%91
+𝕏,2026-12-19 09:28,'@Cruel_Takayuki,出血,出血与裁切,带出血的 PSD 画稿贴入未开出血的 Canva 文档，后来才开出血，被提醒边缘可能露出底色。,https://x.com/Cruel_Takayuki/status/2134098505161740441,https://search.yahoo.co.jp/realtime/search?p=Canva+%E5%A1%97%E3%82%8A%E8%B6%B3%E3%81%97
+𝕏,2026-12-18 20:25,'@ponue_033,出血,出血与裁切,自述没做出血导致严重越界，准备重印。未披露金额。,https://x.com/ponue_033/status/2133901580244226172,https://search.yahoo.co.jp/realtime/search?p=%E5%A1%97%E3%82%8A%E8%B6%B3%E3%81%97+%E5%86%8D%E5%8D%B0%E5%88%B7
+𝕏,2026-12-17 01:03,'@ymncrn,重交费用,修稿费用,自述失误引起重新交稿，产生额外修改费，未列明金额或失误类型。,https://x.com/ymncrn/status/2133246625305035124,https://search.yahoo.co.jp/realtime/search?p=%E5%86%8D%E5%85%A5%E7%A8%BF+%E8%BF%BD%E5%8A%A0%E6%96%99%E9%87%91
+Reddit,2026-12-16,A3 拼版容不下裁切标记和出血,相邻问题,出血与裁切,用户在小册子打印功能中无法给整幅 A3 跨页留出裁切标记和出血空间，最后手动重排页序再导出 PDF。,https://www.reddit.com/r/indesign/comments/1yme6b9/booklet_printing_bigger_than_a3/,
+Hacker News,2026-12-15 03:49,菜单小样正常，输出出现伪影,相邻问题,画质与输出,评论者回忆低清预览难以反映放大后的缺陷，推断与某种旧放大算法有关。未确认原因，也未涉及修稿付费。,https://news.ycombinator.com/item?id=50895943,
+Reddit,2026-12-15,丝印店如何向客户解释截图无法直接印刷,业务讨论,修稿费用,发帖人举出把透明格纹一同截进图里的服装印花稿，询问怎样解释文件缺陷并收取清稿费，回帖也提到常收到不合用的 Canva 图。,https://www.reddit.com/r/SCREENPRINTING/comments/1ylfes2/whats_the_worst_printready_canva_file_or_phone/,
+𝕏,2026-12-14 16:57,'@chiarincle_,重交费用,修稿费用,前一天交稿后被要求重做，自述还会支付额外费用，未说明原因。,https://x.com/chiarincle_/status/2132399580109226080,https://search.yahoo.co.jp/realtime/search?p=%E5%86%8D%E5%85%A5%E7%A8%BF+%E8%BF%BD%E5%8A%A0%E6%96%99%E9%87%91
+𝕏,2026-12-14 14:36,'@blue03n,错误版本,交稿流程,发错旧版 PDF，工作期间无法重交，担心隔天会加价。检查尺寸本身不能辨别版本。,https://x.com/blue03n/status/2132364155512606799,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E4%B8%8D%E5%82%99+%E5%89%B2%E5%A2%97
+Reddit,2026-12-14,婚礼明信片成品偏心且边缘被裁,直接反馈,出血与裁切,用户上次订印的明信片被裁掉边缘，再次下单时无法判断应按辅助线收拢内容，还是接受工具把图案延展至边缘的建议。,https://www.reddit.com/r/canva/comments/1ykysyt/canva_postcard_printing_help/,
+Reddit,2026-12-12,Canva 来稿要修多久才该收费,业务讨论,修稿费用,店员说小改可能只需两分钟，来回解释却会耗上两天，同行有的把小修计入总价，有的超过十分钟便另行报价，还有人自述每年花约 160 美元购买 Canva Pro 处理来稿。,https://www.reddit.com/r/CommercialPrinting/comments/1yj1r44/where_do_you_draw_the_line_on_fixing_canva_files/,
+GitHub,2026-12-09 16:24,storytold/vectorcraft#11401,误报反馈,出血与裁切,刀模线正好位于裁切边，画面出血即便合格也可能触发警告。自动结果需要店员复核。,https://github.com/storytold/vectorcraft/issues/11401,
+GitHub,2026-12-08 12:36,FATTY-BAMBA/StrideBrain#101,产品计划,交稿流程,印店试点想追踪错版重印和查找确认文件的时间。LINE 收稿、报价、锁定版本是计划中的流程，尚非试点成果。,https://github.com/FATTY-BAMBA/StrideBrain/issues/101,
+Hacker News,2026-12-07 00:47,谱面 PDF 打印时不够清晰,相邻问题,画质与输出,评论者指出高清版本需要跳出 PDF 查看，文件本身的低清谱面不适于印刷。,https://news.ycombinator.com/item?id=50785260,
+𝕏,2026-12-06 16:56,'@YUDe13b,检查不顺,交稿流程,沿用上次的制作方法，交稿时检查仍不顺，最终把修正交给工作人员。,https://x.com/YUDe13b/status/2129500250352337062,https://search.yahoo.co.jp/realtime/search?p=%E5%85%A5%E7%A8%BF+%E3%81%8A%E3%81%BE%E3%81%8B%E3%81%9B+%E4%BF%AE%E6%AD%A3
+𝕏,2026-12-04 13:54,'@hoshino_ume_,已选人工检查,交稿流程,自述选了人工查稿选项，工作人员漏检，印厂同意重印。没有说明是否收费。,https://x.com/hoshino_ume_/status/2128729623605457122,https://search.yahoo.co.jp/realtime/search?p=%E3%83%87%E3%83%BC%E3%82%BF%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF+%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3+%E5%85%A5%E7%A8%BF
+GitHub,2026-12-03 16:47,InBrowserApp/InBrowserApp#2445,功能需求,出血与裁切,提出按页检查成品尺寸、四边出血、旋转与页面框缺失。也说明浏览器免费工具正在覆盖这一功能。,https://github.com/InBrowserApp/InBrowserApp/issues/2445,
+GitHub,2026-12-01 16:03,tokeeto/shoggoth#346,故障报告,画质与输出,Letter 指南素材只有 150 dpi，缺少出血。作者观察到页码与背景错位约 9 mm，缩放原因仍属推测。,https://github.com/tokeeto/shoggoth/issues/346,
+Reddit,2026-12-01,门店每周收到低清图和缺出血的稿件,经验分享,出血与裁切,店员反复收到网页小图被放大、没有预留出血等客稿，评论也提醒部分印厂偏好 RGB，颜色规则须由门店决定。,https://www.reddit.com/r/Printing/comments/1y9s1dg/the_5_file_mistakes_i_see_almost_every_week/,
+Reddit,2026-12-01,书籍设计师缺少交稿前的检查流程,业务讨论,交稿流程,设计师以往直接把导出的 PDF 交给印刷厂，希望了解设计师应检查哪些项目以及哪些环节交由印厂处理。,https://www.reddit.com/r/indesign/comments/1ya6h9o/whats_your_prepress_workflow_before_sending_files/,
