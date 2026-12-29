@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="application-version" content="1.0.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; img-src data: blob:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>TrimQuote · 印前检稿与报价</title>
@@ -46,10 +47,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);height:calc(10
 #counter,#percentage{font-size:12px;min-width:44px;text-align:center}
 #percentage{font-size:13px}
 #fit{border-left:1px solid var(--line);margin-left:4px;padding:0 9px 0 11px;width:auto;border-radius:0 6px 6px 0}
-#area{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;display:flex;align-items:safe center;justify-content:safe center}
+#area{flex:1;min-width:0;min-height:0;overflow:hidden;scrollbar-width:thin;display:flex;align-items:safe center;justify-content:safe center}
 #space{flex:none;position:relative;display:grid;place-items:center}
 #art{display:block}
-#area.zoomed{cursor:grab;touch-action:none}
+#area.zoomed{overflow:auto;cursor:grab;touch-action:none}
 #area.zoomed:active{cursor:grabbing}
 #processing,#drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f6faf0;font-weight:550;z-index:2;color:var(--purple)}
 #drop{border:2px dashed #8e7eed;inset:12px;gap:12px;border-radius:18px;pointer-events:none;font-size:17px}
@@ -235,7 +236,7 @@ pre{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}
     <h3>检查的局限</h3><p>PDF 按可见页面和裁切框、出血框估算，成品容差 0.35 mm，出血容差 0.08 mm。抽样留白只作提示。图片按含出血尺寸等比铺满。仅估算可提取文字的边距与常规位图的有效 PPI，复杂透明组、蒙版、转曲文字、批注、套印、字体、颜色与刀模需人工检查。辅助预览不能替代生产打样。</p>
     <h3>离线运行</h3><p>稿件只在浏览器内存中处理，关闭页面即释放。可手动保存门店名称和费率。若浏览器禁用本地存储，设置仅当次有效。建议使用新版 Chrome。</p>
     <div class="foot"><button class="outline" id="restore">重新打开示例</button><button class="outline" id="getDemo">下载示例 PDF</button></div>
-    <details><summary>TrimQuote 1.0 · 开源许可</summary><pre>PDF.js 5.6.205 — Mozilla Foundation. Modified worker to expose TrimBox and BleedBox.
+    <details><summary>TrimQuote 1.0.1 · 开源许可</summary><pre>PDF.js 5.6.205 — Mozilla Foundation. Modified worker to expose TrimBox and BleedBox.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -1361,14 +1362,28 @@ function paintProof(ctx,W,H,kind='desk'){
     ruler(X(x0)-19,ty+th/2,th,fmt(spec.h,2)+' mm',-Math.PI/2);
   }
 }
-function redraw(){
-  if(!scan)return;
-  const area=$('area'),c=$('art'),w=Math.max(1,Math.floor(area.clientWidth*zoom)),h=Math.max(1,Math.floor(area.clientHeight*zoom));
+// clientHeight rounds fractional sizes up and changes when scrollbars appear.
+// Use the same scrollbar-independent box for both measuring and observing.
+let lastPreviewSize;
+function previewSize(){
+  const rect=$('area').getBoundingClientRect();
+  const w=Math.max(1,Math.floor(rect.width*zoom)),h=Math.max(1,Math.floor(rect.height*zoom));
   const dpr=Math.min(devicePixelRatio||1,2,4900/Math.max(w,h));
-  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+'px';c.style.height=h+'px';
-  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
-  paintProof(ctx,w,h,proof?'crop':'desk');
-  area.classList.toggle('zoomed',zoom>1);
+  return {w,h,pw:Math.max(1,Math.round(w*dpr)),ph:Math.max(1,Math.round(h*dpr))};
+}
+function redraw(size=previewSize()){
+  if(!scan)return;
+  const {w,h,pw,ph}=size,c=$('art');
+  $('area').classList.toggle('zoomed',zoom>1);
+  if(c.width!==pw)c.width=pw;
+  if(c.height!==ph)c.height=ph;
+  if(c.style.width!==w+'px')c.style.width=w+'px';
+  if(c.style.height!==h+'px')c.style.height=h+'px';
+  const ctx=c.getContext('2d');
+  ctx.setTransform(pw/w,0,0,ph/h,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.save();paintProof(ctx,w,h,proof?'crop':'desk');ctx.restore();
+  lastPreviewSize=size;
   $('percentage').textContent=Math.round(zoom*100)+'%';$('minus').disabled=zoom<=.5;$('plus').disabled=zoom>=3;
 }
 function resetScroll(){
@@ -1384,7 +1399,12 @@ document.querySelectorAll('#legend button').forEach(el=>el.onclick=()=>{
 });
 function resize(val){zoom=Math.max(.5,Math.min(3,val));redraw();resetScroll()}
 $('minus').onclick=()=>resize(zoom-.25);$('plus').onclick=()=>resize(zoom+.25);$('fit').onclick=$('percentage').onclick=()=>resize(1);
-new ResizeObserver(()=>{redraw();resetScroll()}).observe($('area'));
+new ResizeObserver(()=>{
+  if(!scan)return;
+  const size=previewSize(),prev=lastPreviewSize;
+  if(prev&&size.w===prev.w&&size.h===prev.h&&size.pw===prev.pw&&size.ph===prev.ph)return;
+  redraw(size);resetScroll();
+}).observe($('area'),{box:'border-box'});
 let drag;
 $('area').onpointerdown=e=>{
   if(zoom<=1)return;const area=$('area');area.setPointerCapture(e.pointerId);drag=[e.clientX+area.scrollLeft,e.clientY+area.scrollTop];
