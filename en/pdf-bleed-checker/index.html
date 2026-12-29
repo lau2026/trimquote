@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Check PDF Bleed Before Printing | TrimQuote</title>
+  <meta name="description" content="Check PDF bleed with an illustrated A5 example. Learn how to spot white edges, protect text and request a corrected file. Try the checker in your browser.">
+  <link rel="canonical" href="https://lau2026.github.io/trimquote/en/pdf-bleed-checker/">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TrimQuote">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://lau2026.github.io/trimquote/en/pdf-bleed-checker/">
+  <meta property="og:title" content="How to check PDF bleed before printing">
+  <meta property="og:description" content="An illustrated A5 example, a browser-based PDF bleed checker and a sample revision request for clients.">
+  <meta property="og:image" content="https://lau2026.github.io/trimquote/preview-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TrimQuote showing the Flower Market flyer, print guides and preflight results.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root{--ink:#1c1f2e;--purple:#5339e6;--grey:#62697c;--line:#e5e6ec;--green:#108161;font:17px/1.58 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,ol,figure,blockquote{margin:0}
+    a{color:var(--purple);text-underline-offset:.17em}
+    a:focus-visible{outline:3px solid #8b84eb;outline-offset:4px}
+    header{border-bottom:1px solid var(--line)}
+    nav,main,footer{width:min(1100px,90%);margin:auto}
+    nav,footer,.brand,.action{display:flex;align-items:center}
+    nav,footer{justify-content:space-between;gap:12px;font-size:15px}
+    nav{min-height:74px}
+    .brand{gap:10px;color:var(--ink);font-size:25px;font-weight:750;letter-spacing:-1.2px;text-decoration:none}
+    .brand svg{width:32px;height:32px}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(36px,5vw,72px) 0}
+    h1,h2,h3{line-height:1.1;text-wrap:balance}
+    h1{font-size:clamp(40px,4.7vw,60px);letter-spacing:-.052em;line-height:1.04}
+    .intro p{margin:1.2em 0 1.4em;font-size:clamp(17px,1.7vw,20px);max-width:43ch}
+    .action{display:inline-flex;gap:12px;min-height:46px;padding:10px 18px;border-radius:9px;background:var(--purple);color:white;font-size:16px;font-weight:600;text-decoration:none}
+    .action:hover{background:#4128ce}
+    small,figcaption,footer{font-size:14px;color:var(--grey)}
+    small{display:block;margin-top:10px}
+    figure svg{display:block;width:100%;height:auto;background-color:#f1f2f6;background-image:radial-gradient(#d9dce5 .85px,transparent 1px);background-size:17px 17px;border-radius:12px}
+    figcaption{margin-top:9px}
+    .guide{border-top:1px solid var(--line);padding:clamp(30px,4vw,50px) 0;display:grid;grid-template-columns:30% 1fr;gap:7%;align-items:start}
+    h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.035em}
+    .guide>div,.guide>ol{max-width:68ch}
+    p+p{margin-top:1em}
+    ol{padding:0;list-style:none;counter-reset:step}
+    li{counter-increment:step;padding-left:43px;position:relative}
+    li+li{margin-top:24px}
+    li:before{content:counter(step);position:absolute;left:0;top:-3px;background:#eeebff;color:#4b33cd;border-radius:50%;width:30px;text-align:center;font-weight:650;line-height:30px;font-size:16px}
+    h3{font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-bottom:7px}
+    blockquote{padding:2px 0 2px 20px;border-left:3px solid var(--purple);margin:1.25em 0;color:#383950}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;flex-wrap:wrap}
+    @media(max-width:790px){
+      .intro,.guide{grid-template-columns:1fr;gap:24px}
+      .intro{padding:34px 0 28px}
+      h1{font-size:clamp(34px,7vw,48px)}
+      .intro p{max-width:60ch;margin:16px 0 20px}
+      figure{width:min(100%,505px);justify-self:center}
+      .guide{gap:18px}
+      nav{min-height:62px}
+      .brand{font-size:21px;gap:7px}.brand svg{width:26px}
+      :root{font-size:16px}
+    }
+    @media(max-width:430px){
+      nav,main,footer{width:calc(100% - 36px)}
+      li{padding-left:34px}li:before{width:24px;line-height:24px;top:0;font-size:14px}
+      h3{font-size:18px}
+      small,figcaption{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav aria-label="TrimQuote">
+    <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#5438e9" d="M5 0h6v29h29v6H5z"/><path fill="#5438e9" d="M0 5h35v35h-6V11H0z"/><path fill="#5438e9" d="M14 14h12v12H14z"/></svg>TrimQuote</a>
+    <a href="../">Check a PDF</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>How to check PDF bleed before printing</h1>
+      <p>Zoom in on each edge of your PDF. Wherever a photo or background should reach the cut, it needs to continue past the trim line by the amount your printer specifies.</p>
+      <a class="action" href="../">Open the PDF bleed checker <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+      <small>Starts with a sample flyer. Your files stay in your browser.</small>
+    </div>
+    <figure>
+      <svg viewBox="0 0 458 422" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="diagram-title">A5 flyer with 3 mm of bleed on each edge</title>
+        <desc id="diagram-desc">The red outer line measures 154 by 216 mm. The purple trim line encloses an A5 sheet, 148 by 210 mm. The green dashed line sits 5 mm inside the trim. The background and flowers extend to the outer line.</desc>
+        <defs>
+          <clipPath id="page"><rect x="48" y="51" width="246.4" height="345.6"/></clipPath>
+          <g id="bloom">
+            <ellipse rx="23" ry="72"/><ellipse rx="23" ry="72" transform="rotate(36)"/>
+            <ellipse rx="23" ry="72" transform="rotate(72)"/><ellipse rx="23" ry="72" transform="rotate(108)"/><ellipse rx="23" ry="72" transform="rotate(144)"/>
+            <circle r="24" fill="#20253b"/><circle r="13" fill="#ffd88a"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="#73798b" stroke-width="1">
+          <path d="M48 41V21m0 10h80m86 0h80.4m0-10v20M38 51H18m10 0v127m0 90v128.6m-10 0h20"/>
+        </g>
+        <g fill="#41475c" font-size="17" font-weight="500" text-anchor="middle">
+          <text x="171.2" y="37">154 mm</text>
+          <text transform="translate(33 224) rotate(-90)">216 mm</text>
+        </g>
+        <g clip-path="url(#page)">
+          <rect x="48" y="51" width="246.4" height="345.6" fill="#ffeb9f"/>
+          <g fill="#20253b" font-weight="700" font-size="52" letter-spacing="-3">
+            <text x="72" y="121">Flower</text>
+            <text x="72" y="166">Market</text>
+          </g>
+          <g fill="#17483e">
+            <path d="M139 409Q122 330 99 280M144 406Q170 323 220 254" stroke="#17483e" stroke-width="9" fill="none"/>
+            <path d="M138 390Q65 392 36 332Q116 330 138 390M146 398Q168 298 273 309Q230 382 146 398"/>
+          </g>
+          <use href="#bloom" fill="#3739ca" transform="translate(98 261) rotate(10) scale(.98)"/>
+          <use href="#bloom" fill="#f05839" transform="translate(218 240) rotate(19) scale(.81)"/>
+          <use href="#bloom" fill="#f05839" transform="translate(248 102) scale(.25)"/>
+          <path fill="#fff" fill-opacity=".62" fill-rule="evenodd" d="M48 51h246.4v345.6H48zM52.8 55.8h236.8v336H52.8z"/>
+        </g>
+        <g stroke-width="1.6" fill="none">
+          <rect x="48" y="51" width="246.4" height="345.6" stroke="#e54f65"/>
+          <rect x="52.8" y="55.8" width="236.8" height="336" stroke="#5843e9"/>
+          <rect x="60.8" y="63.8" width="220.8" height="320" stroke="white" stroke-dasharray="5 4" stroke-width="3"/>
+          <rect x="60.8" y="63.8" width="220.8" height="320" stroke="#07866a" stroke-dasharray="5 4"/>
+          <path d="M294.4 99H323" stroke="#e54f65"/>
+          <path d="M289.6 207H323" stroke="#5843e9"/>
+          <path d="M281.6 315H323" stroke="#07866a" stroke-dasharray="5 3"/>
+        </g>
+        <g font-size="19" font-weight="700">
+          <g fill="#ad2d47"><circle cx="294.4" cy="99" r="3.3"/><text x="330" y="105">Bleed</text></g>
+          <g fill="#4932c7"><circle cx="289.6" cy="207" r="3.3"/><text x="330" y="213">Trim</text></g>
+          <g fill="#08694f"><circle cx="281.6" cy="315" r="3.3"/><text x="330" y="321">Safe area</text></g>
+        </g>
+        <g fill="#41475c" font-size="16">
+          <text x="330" y="128">3 mm out</text>
+          <text x="330" y="236">148 × 210 mm</text>
+          <text x="330" y="344">5 mm in</text>
+        </g>
+      </svg>
+      <figcaption>A5 with bleed. The cutter removes the pale strip around the flyer.</figcaption>
+    </figure>
+  </div>
+  <section class="guide">
+    <h2>What size should an A5 PDF be?</h2>
+    <div>
+      <p>An A5 flyer measures <strong>148 × 210 mm</strong> after trimming. If the printer asks for 3 mm of bleed on each side, add 6 mm to both dimensions. The artwork including bleed measures <strong>154 × 216 mm</strong>. A PDF with crop marks may have a larger page.</p>
+      <p><strong>Bleed</strong> carries the background beyond the cut to reduce white slivers if the cut shifts. The <strong>safe area</strong> protects text and logos inside the cut. The example uses a 5 mm inset. Check both distances with your printer.</p>
+    </div>
+  </section>
+  <section class="guide">
+    <h2>Check the file, one page at a time</h2>
+    <ol>
+      <li><h3>Start with the finished size</h3><p>In the <a href="../">PDF bleed checker</a>, select <strong>Open file</strong>. Under <strong>Print specs</strong>, enter the trim size, bleed per side and safe margin. For this example, enter 148 × 210 mm and 3 mm of bleed.</p></li>
+      <li><h3>Inspect all four edges</h3><p>Choose <strong>Guides</strong>. Look between the purple trim and red bleed lines. Hatching marks missing coverage. A white strip where a photo ends at the purple line can also indicate missing bleed. Check whether the white space is intentional.</p></li>
+      <li><h3>Compare the cut with the original</h3><p>Switch to <strong>Trim preview</strong> to see what gets cut away. Return to <strong>Guides</strong> and check that important text and logos sit inside the dashed green line. Repeat for each page.</p></li>
+    </ol>
+  </section>
+  <section class="guide">
+    <h2>What if the PDF fails the check?</h2>
+    <div>
+      <p>Extend the background in the original design and export the PDF again with bleed enabled. Adding blank page space or crop marks alone leaves the artwork unchanged.</p>
+      <p>If you run a print shop, select the issues and choose <strong>Create client proof</strong>. Turn off <strong>Offer fixes</strong> to ask for a new file. For the A5 example, you could send this request.</p>
+      <blockquote>“Please keep the finished flyer at 148 × 210 mm. Extend the background 3 mm beyond all four edges and keep text at least 5 mm inside the cut. Please resend the print PDF with bleed included.”</blockquote>
+      <p>To offer a paid correction, confirm your currency and pricing under <strong>Rates</strong>, adjust the estimated minutes and enable <strong>Offer fixes</strong>. Review the proof before sharing it with the client.</p>
+    </div>
+  </section>
+  <section class="guide">
+    <h2>Can the PDF boxes prove the bleed is correct?</h2>
+    <div>
+      <p>A PDF’s TrimBox defines the intended cut. Its BleedBox describes the area available for bleed. Even when both boxes meet the order, the background can still stop short. When boxes are missing, TrimQuote estimates the trim from the order and page geometry. Inspect the edges yourself and confirm production details with the printer.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>TrimQuote</span>
+  <a href="../">Try the sample flyer</a>
+</footer>
+</body>
+</html>

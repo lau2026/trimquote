@@ -1,0 +1,1167 @@
+<!doctype html>
+<html data-locale="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="application-version" content="1.1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; img-src 'self' data: blob:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF Bleed Checker & Artwork Quotes for Print Shops | TrimQuote</title>
+<meta name="description" content="Check PDF bleed, trim size, text margins and image resolution in your browser. Preview the trim, estimate artwork fees and export a client proof. No upload required.">
+<link rel="canonical" href="https://lau2026.github.io/trimquote/en/">
+<link rel="alternate" hreflang="en" href="https://lau2026.github.io/trimquote/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lau2026.github.io/trimquote/zh/">
+<link rel="alternate" hreflang="x-default" href="https://lau2026.github.io/trimquote/">
+<link rel="icon" href="https://lau2026.github.io/trimquote/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrimQuote">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://lau2026.github.io/trimquote/en/">
+<meta property="og:title" content="PDF Bleed Checker & Artwork Quotes for Print Shops | TrimQuote">
+<meta property="og:description" content="Check PDF bleed, trim size, text margins and image resolution in your browser. Preview the trim, estimate artwork fees and export a client proof. No upload required.">
+<meta property="og:image" content="https://lau2026.github.io/trimquote/preview-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sample A5 flyer with insufficient bleed and two text warnings in TrimQuote.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF Bleed Checker & Artwork Quotes for Print Shops | TrimQuote">
+<meta name="twitter:description" content="Check PDF bleed, trim size, text margins and image resolution in your browser. Preview the trim, estimate artwork fees and export a client proof. No upload required.">
+<meta name="twitter:image" content="https://lau2026.github.io/trimquote/preview-en.png">
+<meta name="twitter:image:alt" content="A sample A5 flyer with insufficient bleed and two text warnings in TrimQuote.">
+<style>:root{--ink:#1c1f2e;--purple:#5339e6;--grey:#62697c;--line:#e5e6ec;--muted:#767c8f;--green:#108161;--warm:#bc481a;--side:clamp(375px,32vw,480px);--pad:clamp(22px,2.12vw,34px);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:var(--ink);font-synthesis:none;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h2,h3,p{margin:0}
+button,input,textarea,select{color:inherit;font:inherit;min-width:0}
+button{border:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;white-space:nowrap;border-radius:9px;transition:background .15s,color .15s}
+button:disabled{opacity:.43;cursor:not-allowed}
+button:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid #8b84eb;outline-offset:3px}
+[hidden]{display:none!important}
+i{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}svg{width:18px;height:18px;display:block}
+header{height:74px;display:flex;align-items:center;padding:0 clamp(22px,2.7vw,48px);gap:16px;border-bottom:1px solid #dddfe6}
+.brand,.tagline,.file-line,.toolbar,.bottom-tools,.seg,.zoom,#legend,.section-title,.field,.foot,.dlg-head,.receipt-foot,#manual,#pages{display:flex;align-items:center}
+.brand{font-size:25px;letter-spacing:-1.2px;gap:11px;font-weight:750}
+.logo{width:32px;height:32px}
+.tagline{font-size:14px;color:#656a7b;padding-left:16px;border-left:1px solid #d8d9e1;letter-spacing:.3px}
+.spacer{flex:1}
+.flat,.outline,.primary{padding:0 16px;height:40px}
+.primary{background:var(--purple);color:#fff;font-weight:600;box-shadow:0 2px 4px #4535bc14}
+.primary:not(:disabled):hover{background:#4128ce}
+.outline{border:1px solid var(--line);background:white}
+.flat:hover,.square:not(:disabled):hover,.outline:hover,.plain:hover{background:#efeff6}
+.settings{padding:0 9px}
+.privacy{color:var(--grey);font-weight:400;gap:6px;font-size:13px;padding:0 8px}
+.privacy svg{width:15px;height:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);height:calc(100dvh - 74px);min-height:675px}
+.studio{background-color:#f1f2f6;background-image:radial-gradient(#d9dce5 .85px,transparent 1px);background-size:17px 17px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.toolbar,.bottom-tools{padding:0 clamp(18px,2.2vw,36px);gap:14px;flex-shrink:0}
+.toolbar{margin-top:25px;min-height:45px}
+.file-info,.file-line{min-width:0}
+.file-line{gap:8px}
+.file-line strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.file-line i{color:#50596e}
+#demoTag{color:#5c48ca;background:#e6e4fd;font-size:11px;font-weight:550;padding:2px 7px;border-radius:5px;flex-shrink:0}
+#fileDetails{display:block;color:var(--grey);margin:4px 0 0 26px;font-size:12px}
+.seg,.zoom,#pages{background:white;padding:3px;border:1px solid #dedfe8;box-shadow:0 1px 3px #33335a08;border-radius:10px;flex-shrink:0}
+.seg{gap:2px;background:#e4e6ed;border-color:transparent}
+.seg button{font-size:13px;color:#666b7c;padding:6px 13px;border-radius:7px}
+.seg button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #15133217;font-weight:600}
+.square,#percentage,.plain{height:30px;width:30px;border-radius:6px;color:#42475a}
+#counter,#percentage{font-size:12px;min-width:44px;text-align:center}
+#percentage{font-size:13px}
+#fit{border-left:1px solid var(--line);margin-left:4px;padding:0 9px 0 11px;width:auto;border-radius:0 6px 6px 0}
+#area{flex:1;min-width:0;min-height:0;overflow:hidden;scrollbar-width:thin;display:flex;align-items:safe center;justify-content:safe center}
+#space{flex:none;position:relative;display:grid;place-items:center}
+#art{display:block}
+#area.zoomed{overflow:auto;cursor:grab;touch-action:none}
+#area.zoomed:active{cursor:grabbing}
+#processing,#drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f6faf0;font-weight:550;z-index:2;color:var(--purple)}
+#drop{border:2px dashed #8e7eed;inset:12px;gap:12px;border-radius:18px;pointer-events:none;font-size:17px}
+.bottom-tools{height:40px}
+#legend{gap:20px}
+#legend button,#trimNote{color:#51586b;font-weight:450;font-size:13px;gap:7px;height:34px}
+#legend button[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.line{width:20px;height:0;border-top:2px solid}
+.line.bleed{color:#e65365}
+.line.trim{color:#5642f4}
+.line.safe{color:#078369;border-top-style:dashed}
+#dropHint{margin:0 auto 13px;height:30px;color:#70778a;font-size:12px}
+#dropHint:hover{background:#e4e5ed;color:var(--purple)}
+aside{background:#fff;border-left:1px solid #dddfe6;display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin}
+.spec,.result,.bill{padding:24px var(--pad)}
+.spec{border-bottom:1px solid var(--line);padding-top:29px}
+.section-title,.foot,.dlg-head{justify-content:space-between}
+h2{font-size:17px;letter-spacing:-.35px;font-weight:650}
+.text-btn{font-size:13px;color:var(--purple);gap:5px}
+.text-btn svg{width:16px;height:16px}
+.text-btn:hover{color:#341fb9;text-decoration:underline}
+.row,.pair{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:flex;flex-direction:column;color:var(--grey);font-size:13px;gap:6px}
+input:not([type=checkbox]),select,.field,textarea{border:1px solid #dcdfe6;border-radius:8px;height:39px;width:100%;padding:0 11px;color:var(--ink);background:white;outline:0;font-size:14px;font-weight:500}
+select{appearance:none;cursor:pointer;padding-right:25px;background:white url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%2351596b' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") right 11px center no-repeat}
+.field input[type=number]{height:100%;border:none;padding:0;background:none;appearance:textfield;box-shadow:none!important}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+.field:focus-within,select:focus,input:not([type=checkbox]):focus,textarea:focus{border-color:#8069f9;box-shadow:0 0 0 3px #f0edff}
+.field:has(input:invalid),input:not([type=checkbox]):invalid{border-color:#d36742}
+em{font-size:12px;color:var(--muted);font-style:normal;font-weight:400;flex-shrink:0}
+.error{font-size:12px;color:#bc4116;margin-top:10px}
+.result{flex:1;display:flex;flex-direction:column;padding-top:22px;padding-bottom:18px}
+.result .section-title{margin-bottom:10px}
+.plain{color:#9297a7;width:24px;margin-left:4px;height:24px}
+.plain svg{width:16px}
+#total{font-size:12px;color:var(--warm);background:#fff1e7;border-radius:20px;padding:4px 10px;font-weight:550}
+#total.ok{color:var(--green);background:#e5f6f0}
+.check{display:flex;align-items:center;gap:11px;min-height:68px;padding:13px 0;position:relative}
+.check+.check{border-top:1px solid #eff0f4}
+.check .status{border-radius:50%;background:#e4f6ef;color:var(--green);width:28px;height:28px}
+.check .status svg{width:16px;stroke-width:2.3}
+.check.s2 .status{background:#fff0e4;color:#dc601c}
+.check.s1 .status{background:#eff0f6;color:#646b82}
+.check .words{flex:1}
+.check b{font-size:14px;font-weight:600}
+.check small{display:block;font-size:12px;color:var(--grey);margin-top:3px}
+.check .minutes,.minutes.field{width:66px;height:32px;padding:0 9px;gap:4px;background:#fafbfc;border-color:#e2e4ec}
+.minutes input[type=number]{font-size:13px;text-align:center}
+input[type=checkbox]{appearance:none;border:1px solid #c8cbd9;width:16px;height:16px;background:#fff;cursor:pointer;margin:0;flex-shrink:0;border-radius:5px}
+input[type=checkbox]:checked{background:var(--purple) url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8l3 3 7-7' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' fill='none'/%3E%3C/svg%3E") center no-repeat;border-color:var(--purple)}
+.check:has(input[type=checkbox]:not(:checked)) .minutes,.check:has(input[type=checkbox]:not(:checked)) .words{opacity:.48}
+#add{align-self:flex-start;margin-top:10px}
+#manual{gap:8px;margin-top:10px}
+#manual .minutes{flex-shrink:0}
+#manual #customText{font-size:13px}
+#remove{flex-shrink:0}
+.bill{border-top:1px solid var(--line);padding-top:19px;padding-bottom:24px;background:#fdfdff}
+#billTitle{font-weight:600;font-size:15px}
+#calculation{display:block;font-size:12px;color:var(--grey);margin-top:4px}
+#amount{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.18}
+.wide{width:100%;height:46px;margin-top:17px;font-size:15px;border-radius:10px}
+dialog{color:inherit;width:min(470px,94vw);max-height:92dvh;padding:0;background:white;border:none;border-radius:18px;box-shadow:0 24px 100px #191b3c44;overscroll-behavior:contain}
+dialog::backdrop{background:#14142d55;backdrop-filter:blur(4px)}
+.dlg-head{border-bottom:1px solid var(--line);padding:18px 22px 16px 25px;gap:14px}
+.dlg-head h2{font-size:18px;flex:1}
+dialog form,.help-inner{padding:24px}
+dialog .row{margin-top:0}
+.foot{margin-top:22px}
+.fine,.help-inner p,details{font-size:13px;color:var(--grey);line-height:1.65;margin-top:10px}
+#example{background:#f1efff;padding:13px;border-radius:8px;color:#4a359f;font-size:13px;margin-top:18px}
+#help{width:min(550px,94vw)}
+.help-inner h3{font-size:15px}
+.help-inner h3:not(:first-child){margin-top:20px}
+.help-inner p{margin-top:5px}
+details{margin-top:26px}
+summary{cursor:pointer}
+pre{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#20223d;color:#fff;box-shadow:0 6px 22px #15152b25;padding:13px 20px;border-radius:12px;z-index:8;width:max-content;max-width:90vw;text-align:center}
+#receipt{width:min(558px,96vw)}
+#receipt[open]{display:flex;flex-direction:column;overflow:hidden}
+#receipt .seg button{padding:4px 10px}
+.sheet{background:#eeeff5;overflow:auto;min-height:0;padding:20px}
+#slip{width:100%;display:block;box-shadow:0 3px 12px #191b3810}
+.receipt-foot{gap:10px;padding:16px 20px;border-top:1px solid var(--line)}
+.receipt-foot label{flex-direction:row;align-items:center;cursor:pointer}
+#plainText{min-height:80px;resize:none;line-height:1.5}
+@media(min-width:1450px) and (min-height:900px){.spec,.result{padding-top:32px}.spec{padding-bottom:30px}.check{min-height:81px}.check b{font-size:15px}.check small{font-size:13px}.row{margin-top:22px}.toolbar{margin-top:32px}.bottom-tools{margin-bottom:4px}}
+@media(max-height:835px) and (min-width:841px){header{height:64px}main{height:calc(100dvh - 64px);min-height:638px}.spec,.result,.bill{padding-block:16px}.row{margin-top:12px}.check{min-height:58px;padding:9px 0}.result .section-title{margin-bottom:5px}.wide{margin-top:13px;height:42px}.toolbar{margin-top:15px}#dropHint{margin-bottom:6px}.spec .field,.spec select{height:36px}#add{margin-top:6px}}
+@media(max-width:1050px){:root{--side:362px;--pad:20px}.row{gap:9px}.toolbar,.bottom-tools{gap:6px;padding-inline:16px}#legend{gap:12px}.seg button{padding-inline:9px}.tagline{display:none}.toolbar{flex-wrap:wrap}.file-info{max-width:52%}.toolbar:has(#pages:not([hidden])) .file-info{max-width:35%}.check{gap:9px}.field{padding-inline:9px}}
+@media(max-width:840px){:root{--pad:clamp(18px,5.3vw,36px)}header{height:62px;gap:10px;padding:0 var(--pad)}.brand{font-size:21px;gap:8px}.logo{width:26px;height:26px}.settings{padding:0 7px}.privacy{display:none}main{display:flex;flex-direction:column;height:auto;min-height:0}.studio{height:clamp(455px,67dvh,660px)}.bottom-tools,.toolbar{padding:0 var(--pad)}.toolbar{margin-top:15px}.bottom-tools{margin-bottom:15px}#dropHint{display:none}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}.spec{padding-block:22px}.check{min-height:66px}.bill{padding-bottom:max(22px,env(safe-area-inset-bottom))}.row{gap:14px}.file-line strong{font-size:14px}.check small{font-size:13px}.receipt-foot{padding:13px}.file-info{max-width:60%}}
+@media(max-width:540px){.settings span{display:none}header{gap:6px}header .primary{height:36px;padding-inline:12px;font-size:13px}.seg button{font-size:12px;padding-inline:9px}.file-line{gap:5px}.file-line strong{font-size:13px}#fileDetails{font-size:11px;margin-left:0}.file-line i{display:none}.toolbar:has(#pages:not([hidden])) .file-info{max-width:54%}.toolbar:has(#pages:not([hidden])) #modes{order:3;margin-left:auto}.toolbar:has(#pages:not([hidden])) #pages{order:4}#pages:not([hidden]){font-size:11px}.toolbar:has(#pages:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}.toolbar:has(#pages:not([hidden])) .file-info{max-width:100%}.toolbar:has(#pages:not([hidden])) .spacer{display:none}#pages{width:max-content;grid-column:1/-1;padding:0 3px;margin:auto}#pages .square{height:24px}#legend{gap:9px}.line{width:13px}#legend button,#trimNote{font-size:11px;gap:4px}.zoom{padding:1px}.zoom .square{width:25px;height:28px}.zoom svg{width:15px}#fit{padding:0 2px;margin:0}#percentage{min-width:37px;font-size:11px}.row{gap:8px}.field,select{padding-left:8px;padding-right:7px}.field em{font-size:11px}select{padding-right:22px;background-position:right 7px center}.check small{font-size:12px}.receipt-foot{gap:7px}.receipt-foot button{font-size:12px;padding-inline:10px;gap:4px}.receipt-foot label{font-size:12px}.receipt-foot .spacer{flex:1}.dlg-head{padding:14px;gap:7px}.dlg-head h2{font-size:16px}.sheet{padding:12px}.help-inner,dialog form{padding:18px}.field input,select{font-size:16px}#amount{font-size:27px}}
+@media(max-width:380px){:root{--pad:13px}.line{width:9px}#legend{gap:6px}.receipt-foot button svg{display:none}.check{gap:7px}.brand{font-size:19px}.seg button{padding-inline:7px}.file-info{max-width:49%}.spec label{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:540px){.receipt-foot{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;padding:12px 18px}.receipt-foot .spacer{display:none}.receipt-foot button{grid-row:2}.receipt-foot label{font-size:13px}.receipt-foot button svg{display:block}}
+@media(min-width:541px){.receipt-foot{gap:13px}.receipt-foot button{padding-inline:12px}.receipt-foot label{font-size:12px}}
+@media(max-width:540px){#fileDetails{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toolbar{margin-top:10px}.toolbar .file-info{flex:1 1 auto}.toolbar .spacer{flex:0}}
+/* Language, demo sharing and compact preflight controls. */
+.tagline{font-weight:400;margin:0}
+#language,.share{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#474961;height:36px;padding-inline:8px;border-radius:8px}
+#language{font-size:13px;font-weight:550;text-decoration:none;white-space:nowrap}
+#language:focus-visible{outline:3px solid #8b84eb;outline-offset:2px}
+header .share{width:34px;margin-right:-9px}
+header .spacer{min-width:0}
+#fileDetails{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-line strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.file-info{flex:0 1 auto;min-width:0;overflow:hidden}
+#legend button,#fit{flex-shrink:0}
+#trimNote{height:auto}
+#amount{white-space:nowrap}
+.guide-link{color:var(--purple);display:inline-block;margin-top:18px;font-size:13px;text-underline-offset:3px}
+:lang(en) .check .minutes,:lang(en) .minutes.field{width:70px;flex-shrink:0;padding:0 8px}
+:lang(en) .spec label>span:first-child{line-height:1.24}
+:lang(en) .row{align-items:end}
+:lang(en) #billTitle{font-size:15px}
+:lang(en) .bill .section-title{gap:6px;flex-wrap:wrap}
+:lang(en) .check .words{min-width:0}
+:lang(en) .receipt-foot{gap:10px}
+:lang(en) #manual input::placeholder{font-size:12px}
+:lang(en) .help-inner .foot{flex-wrap:wrap;gap:10px}
+:lang(en) .toolbar{gap:7px}
+@media(max-width:1150px){header{gap:10px}.tagline{display:none}}
+@media(max-width:840px){header{gap:8px}header .share{margin-right:-5px}}
+@media(max-width:610px){header .settings span{display:none}header{gap:5px}header .share{margin-right:0}header .flat{padding:0 6px}#language{padding-inline:6px}#open{gap:5px}}
+@media(max-width:540px){
+ #language{font-size:12px}
+ :lang(en) #legend{gap:7px}
+ :lang(en) #legend button{gap:3px}
+ :lang(en) #trimNote{font-size:11px;line-height:1.3}
+ :lang(en) .seg button{padding-inline:8px}
+ :lang(en) .spec label{font-size:12px}
+ :lang(en) .receipt-foot{gap:10px 12px}
+ :lang(en) .help-inner .foot button{padding:0 10px;font-size:13px}
+ :lang(en) .check b{font-size:13px}
+}
+@media(max-width:455px){
+ #open span{display:none}
+ #open{padding:0;width:36px;flex-shrink:0}
+ header .settings,header .share{width:31px;flex:none}
+ .toolbar .file-info{max-width:none}
+ :lang(en) .toolbar{gap:3px}
+ :lang(en) .file-line{gap:4px}
+ :lang(en) #demoTag{padding-inline:5px}
+ :lang(en) #legend button{font-size:10.5px}
+ :lang(en) .settings{padding:0}
+ :lang(en) #amount{font-size:24px}
+}
+@media(max-width:370px){
+ header{gap:3px}
+ header .brand{font-size:18px;gap:5px}
+ header .logo{width:24px;height:24px}
+ header .share,header .settings{width:27px}
+ #language{padding:0 4px}
+ :lang(en) .line{width:7px}
+ :lang(en) #legend{gap:4px}
+ :lang(en) #legend button{gap:2px;font-size:10px}
+ :lang(en) .bottom-tools{gap:2px}
+ :lang(en) .seg button{padding-inline:5px;font-size:11px}
+ :lang(en) .dlg-head{padding-inline:10px}
+ :lang(en) .spec label{font-size:11px}
+ :lang(en) .spec select{font-size:13px}
+ :lang(en) .receipt-foot label{font-size:12px}
+ :lang(en) .help-inner .foot button{padding-inline:8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><path fill="#5438e9" d="M5 0h6v29h29v6H5z"/><path fill="#5438e9" d="M0 5h35v35h-6V11H0z"/><path fill="#5438e9" d="M14 14h12v12H14z"/></svg>TrimQuote</div><h1 class="tagline">PDF preflight & quotes</h1>
+  <div class="spacer"></div>
+  <button class="flat privacy" id="info"><i data-icon="lock"></i>Files stay local</button>
+  <button class="flat share" id="share" aria-label="Copy demo link without artwork" title="Copy demo link without artwork"><i data-icon="link"></i></button>
+  <a class="flat" id="language" href="https://lau2026.github.io/trimquote/zh/" lang="zh-CN" aria-label="切换到中文" title="切换到中文">中文</a>
+  <button class="flat settings" id="setting" aria-label="Rates"><i data-icon="settings"></i><span>Rates</span></button>
+  <button class="primary" id="open" aria-label="Open file" title="Open file"><i data-icon="upload"></i><span>Open file</span></button><input type="file" hidden id="upload" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+</header>
+<main>
+  <section class="studio" id="studio" aria-label="Print preview">
+    <div class="toolbar">
+      <div class="file-info">
+        <div class="file-line"><i data-icon="file"></i><strong id="fileTitle">Loading sample</strong><span id="demoTag">Sample</span></div>
+        <span id="fileDetails"></span>
+      </div>
+      <div class="spacer"></div>
+      <div id="pages" hidden><button class="square" id="back" aria-label="Previous page"><i data-icon="left"></i></button><span id="counter"></span><button class="square" id="forward" aria-label="Next page"><i data-icon="right"></i></button></div>
+      <div class="seg" id="modes"><button id="guides" aria-pressed="true">Guides</button><button id="cropped" aria-pressed="false">Trim preview</button></div>
+    </div>
+    <div id="area"><div class="canvas-space" id="space"><canvas id="art" aria-label="Artwork with print guides"></canvas></div></div>
+    <div id="processing" role="status">Reading artwork…</div>
+    <div class="bottom-tools">
+      <div id="legend">
+        <button data-key="b" aria-pressed="true"><i class="line bleed"></i>Bleed</button>
+        <button data-key="t" aria-pressed="true"><i class="line trim"></i>Trim</button>
+        <button data-key="s" aria-pressed="true"><i class="line safe"></i>Safe area</button>
+      </div>
+      <span id="trimNote" hidden>Simulated trim, no press shift</span>
+      <div class="spacer"></div>
+      <div class="zoom"><button class="square" id="minus" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="percentage" title="Reset zoom">100%</button><button class="square" id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button><button class="square" id="fit" aria-label="Fit to view"><i data-icon="fit"></i></button></div>
+    </div>
+    <button id="dropHint" class="flat">Drop a PDF, JPG or PNG here to replace the artwork</button>
+    <div id="drop" hidden><i data-icon="upload"></i>Drop to check this file</div>
+  </section>
+  <aside>
+    <div class="spec">
+      <div class="section-title"><h2>Print specs</h2><button id="swap" class="text-btn"><i data-icon="swap"></i>Swap sides</button></div>
+      <div class="row size-row">
+        <label><span>Trim size</span><select id="preset" aria-label="Trim size"><option value="A5">A5</option><option value="A4">A4</option><option value="A3">A3</option><option value="A6">A6</option><option value="Card">Card</option><option value="Post">Postcard</option><option value="Letter">Letter</option><option value="custom">Custom</option></select></label>
+        <label><span>Width</span><span class="field"><input type="number" id="w" min="10" max="3000" step="any" value="148" required><em>mm</em></span></label>
+        <label><span>Height</span><span class="field"><input type="number" id="h" min="10" max="3000" step="any" value="210" required><em>mm</em></span></label>
+      </div>
+      <div class="row">
+        <label><span>Bleed per side</span><span class="field"><input type="number" id="b" min="0" max="50" step="any" value="3" required><em>mm</em></span></label>
+        <label><span>Safe margin</span><span class="field"><input type="number" id="safe" min="0" max="100" step="any" value="5" required><em>mm</em></span></label>
+        <label><span>Min. resolution</span><span class="field"><input type="number" id="ppi" min="30" max="2400" step="1" value="300" required><em>PPI</em></span></label>
+      </div>
+      <p id="invalid" class="error" hidden></p>
+    </div>
+    <div class="result">
+      <div class="section-title"><h2>Preflight</h2><button id="what" class="plain" aria-label="What we check"><i data-icon="help"></i></button><div class="spacer"></div><span id="total" aria-live="polite"></span></div>
+      <div id="checks"></div>
+      <button class="text-btn" id="add"><i data-icon="plus"></i>Add a correction</button>
+      <div id="manual" hidden><input type="text" placeholder="e.g. Replace the logo" maxlength="68" aria-label="Correction details" id="customText"><span class="field minutes"><input type="number" value="5" id="customMins" aria-label="Extra minutes" min="0" max="999" required><em>min</em></span><button class="square" id="remove" aria-label="Remove correction"><i data-icon="x"></i></button></div>
+    </div>
+    <div class="bill">
+      <div class="section-title"><div><div id="billTitle">Artwork fee</div><span id="calculation"></span></div><strong id="amount">—</strong></div>
+      <button class="primary wide" id="quote" disabled><i data-icon="receipt"></i>Create client proof</button>
+    </div>
+  </aside>
+</main>
+<dialog id="config">
+  <div class="dlg-head"><h2>Shop & rates</h2><button class="square close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <form id="settingsForm">
+    <div class="row"><label style="grid-column:span 2">Shop name<input id="shopName" maxlength="36" placeholder="Shown on client proofs"></label>
+      <label>Currency<select id="currency"><option value="CNY">CNY ¥</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="HKD">HKD HK$</option></select></label></div>
+    <div class="pair">
+      <label>Hourly rate<input id="rate" type="number" step=".01" min="0" max="100000" required></label>
+      <label>Minimum fee<input id="min" type="number" step=".01" min="0" max="100000" required></label>
+      <label>Free minutes<input id="free" type="number" min="0" max="999" required></label>
+      <label>Billing interval (min)<input id="step" type="number" min="1" max="240" required></label>
+    </div>
+    <div id="example"></div>
+    <p class="fine">These are sample rates. We subtract free minutes, then round up to the next billing interval. The minimum applies only to billable work. Changing currency does not convert amounts. Rates are saved in this browser.</p>
+    <div class="foot"><button type="button" id="defaults" class="text-btn">Reset sample rates</button><button class="primary">Save rates</button></div>
+  </form>
+</dialog>
+<dialog id="help">
+  <div class="dlg-head"><h2>How TrimQuote works</h2><button class="square close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div class="help-inner">
+    <h3>Check one page at a time</h3><p>Open a PDF, JPG or PNG up to 60 MB. Enter the finished size, bleed per side and safe margin from the print order. For a multi-page PDF, review and quote each page separately. The short file ID helps tell versions apart. It cannot verify approval. Opening another file, turning a page or editing print specs resets the estimates and notes.</p>
+    <h3>Preview the trim</h3><p>Red marks the requested bleed, purple marks the trim and the dashed green line marks the safe area. Hatching shows missing coverage. Red boxes flag text near the edge. Toggle guides below the artwork or zoom in and drag to pan. Trim preview centers the cut on the page or its TrimBox.</p>
+    <h3>Choose what to fix</h3><p>Select the issues to show the client and enter your estimated minutes. Enter 0 to flag an issue at no charge. Check suspected white edges before including them. A low-resolution image may need a better original. Set your shop rates before quoting. Add a note if needed, then save a PNG or copy the text. Turn off Offer fixes to request a revised file only. TrimQuote never edits the original, sends messages, processes payments or records approval.</p>
+    <h3>What needs a human check</h3><p>PDF estimates use the visible page, TrimBox and BleedBox. Tolerances are 0.35 mm for trim and 0.08 mm for bleed. Edge sampling can miss white gaps. Images are scaled to fill the bleed area. We estimate margins for extractable text and effective PPI for measurable bitmaps. Review masks, transparency, outlined text, annotations, overprint, fonts, colors and die lines separately. Always check a production proof.</p>
+    <h3>Local processing</h3><p>Files stay in browser memory until you close the page. The browser can remember your language, shop name and rates. The link button copies only the public demo URL. If storage is blocked, preferences last for this session. For best results use a recent version of Chrome.</p>
+    <div class="foot"><button class="outline" id="restore">Reopen sample</button><button class="outline" id="getDemo">Get sample PDF</button></div>
+    <a href="https://lau2026.github.io/trimquote/en/pdf-bleed-checker/" target="_blank" rel="noopener" class="guide-link" hreflang="en">How to check PDF bleed and white edges</a>
+    <details><summary>TrimQuote 1.1.0 · Third-party licenses</summary><pre>PDF.js 5.6.205 — Mozilla Foundation. Modified worker to expose TrimBox and BleedBox.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+
+cmaps/LICENSE
+%%Copyright: -----------------------------------------------------------
+%%Copyright: Copyright 1990-2009 Adobe Systems Incorporated.
+%%Copyright: All rights reserved.
+%%Copyright:
+%%Copyright: Redistribution and use in source and binary forms, with or
+%%Copyright: without modification, are permitted provided that the
+%%Copyright: following conditions are met:
+%%Copyright:
+%%Copyright: Redistributions of source code must retain the above
+%%Copyright: copyright notice, this list of conditions and the following
+%%Copyright: disclaimer.
+%%Copyright:
+%%Copyright: Redistributions in binary form must reproduce the above
+%%Copyright: copyright notice, this list of conditions and the following
+%%Copyright: disclaimer in the documentation and/or other materials
+%%Copyright: provided with the distribution. 
+%%Copyright:
+%%Copyright: Neither the name of Adobe Systems Incorporated nor the names
+%%Copyright: of its contributors may be used to endorse or promote
+%%Copyright: products derived from this software without specific prior
+%%Copyright: written permission. 
+%%Copyright:
+%%Copyright: THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+%%Copyright: CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES,
+%%Copyright: INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+%%Copyright: MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+%%Copyright: DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+%%Copyright: CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+%%Copyright: SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+%%Copyright: NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+%%Copyright: LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+%%Copyright: HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+%%Copyright: CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+%%Copyright: OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+%%Copyright: SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+%%Copyright: -----------------------------------------------------------
+
+
+standard_fonts/LICENSE_FOXIT
+// Copyright 2014 PDFium Authors. All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+standard_fonts/LICENSE_LIBERATION
+Digitized data copyright (c) 2010 Google Corporation
+	with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc.
+	with Reserved Font Name Liberation.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+worldwide development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to provide
+a free and open framework in which fonts may be shared and improved in
+partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves.
+The fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works.  The fonts and derivatives,
+however, cannot be released under any other type of license.  The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+ 
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such.
+This may include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components
+as distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting ? in part or in whole ?
+any of the components of the Original Version, by changing formats or
+by porting the Font Software to a new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical writer
+or other person who contributed to the Font Software.
+
+
+PERMISSION &amp; CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,in
+   Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+   redistributed and/or sold with any software, provided that each copy
+   contains the above copyright notice and this license. These can be
+   included either as stand-alone text files, human-readable headers or
+   in the appropriate machine-readable metadata fields within text or
+   binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+   Name(s) unless explicit written permission is granted by the
+   corresponding Copyright Holder. This restriction only applies to the
+   primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+   Software shall not be used to promote, endorse or advertise any
+   Modified Version, except to acknowledge the contribution(s) of the
+   Copyright Holder(s) and the Author(s) or with their explicit written
+   permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must
+   be distributed entirely under this license, and must not be distributed
+   under any other license. The requirement for fonts to remain under
+   this license does not apply to any document created using the Font
+   Software.
+
+
+ 
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+ 
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+DEALINGS IN THE FONT SOFTWARE.
+
+
+
+wasm/LICENSE_JBIG2
+// Copyright 2014 The PDFium Authors
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+                                 Apache License
+                           Version 2.0, January 2004
+                        https://www.apache.org/licenses/
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+   1. Definitions.
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+   END OF TERMS AND CONDITIONS
+   APPENDIX: How to apply the Apache License to your work.
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+   Copyright [yyyy] [name of copyright owner]
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+       https://www.apache.org/licenses/LICENSE-2.0
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+wasm/LICENSE_OPENJPEG
+/*
+ * The copyright in this software is being made available under the 2-clauses 
+ * BSD License, included below. This software may be subject to other third 
+ * party and contributor rights, including patent rights, and no such rights
+ * are granted under this license.
+ *
+ * Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium
+ * Copyright (c) 2002-2014, Professor Benoit Macq
+ * Copyright (c) 2003-2014, Antonin Descampe
+ * Copyright (c) 2003-2009, Francois-Olivier Devaux
+ * Copyright (c) 2005, Herve Drolon, FreeImage Team
+ * Copyright (c) 2002-2003, Yannick Verschueren
+ * Copyright (c) 2001-2003, David Janssens
+ * Copyright (c) 2011-2012, Centre National d&#x27;Etudes Spatiales (CNES), France 
+ * Copyright (c) 2012, CS Systemes d&#x27;Information, France
+ *
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS `AS IS&#x27;
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
+
+
+wasm/LICENSE_PDFJS_JBIG2
+Copyright 2026 Mozilla Foundation
+
+Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+wasm/LICENSE_PDFJS_OPENJPEG
+Copyright (c) 2024, Mozilla Foundation
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+wasm/LICENSE_PDFJS_QCMS
+Copyright (c) 2025, Mozilla Foundation
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+wasm/LICENSE_QCMS
+qcms
+Copyright (C) 2009-2024 Mozilla Corporation
+Copyright (C) 1998-2007 Marti Maria
+
+Permission is hereby granted, free of charge, to any person obtaining 
+a copy of this software and associated documentation files (the &quot;Software&quot;), 
+to deal in the Software without restriction, including without limitation 
+the rights to use, copy, modify, merge, publish, distribute, sublicense, 
+and/or sell copies of the Software, and to permit persons to whom the Software 
+is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in 
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, 
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO 
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND 
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE 
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION 
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION 
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre></details>
+  </div>
+</dialog>
+<dialog id="receipt">
+  <div class="dlg-head"><h2>Client proof</h2><div class="seg"><button id="cn" lang="zh-CN" aria-pressed="true">中文</button><button id="en" lang="en" aria-pressed="false">English</button></div><button class="square close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div class="sheet"><canvas id="slip" aria-label="Client proof preview"></canvas></div>
+  <div class="receipt-foot"><label><input type="checkbox" id="withPic" checked>Show artwork</label><label id="allowWrap"><input type="checkbox" id="allowService" checked>Offer fixes</label><div class="spacer"></div><button class="outline" id="copy"><i data-icon="copy"></i>Copy text</button><button class="primary" id="download"><i data-icon="download"></i>Save PNG</button></div>
+  <textarea readonly id="plainText" aria-label="Client proof text" hidden></textarea>
+</dialog>
+<dialog id="shareDialog"><div class="dlg-head"><h2>Share the demo</h2><button class="square close" aria-label="Close"><i data-icon="x"></i></button></div><div class="help-inner"><label>Copy this link to share just the sample<input id="publicLink" readonly></label></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script>// Bind only the original UI text. Artwork, input values and user notes are never translated.
+const appLocale=(()=>{
+  const pairs={
+  "TrimQuote · PDF 出血检查、印前检稿与修稿报价": "PDF Bleed Checker & Artwork Quotes for Print Shops | TrimQuote",
+  "在浏览器内检查 PDF 出血、成品尺寸、文字安全边距和图片分辨率，预览裁切效果，估算修稿费并导出中英文客户确认单。无需上传稿件。": "Check PDF bleed, trim size, text margins and image resolution in your browser. Preview the trim, estimate artwork fees and export a client proof. No upload required.",
+  "印前检稿与报价": "PDF preflight & quotes",
+  "仅在本机处理": "Files stay local",
+  "复制示例链接，不含当前稿件": "Copy demo link without artwork",
+  "计价设置": "Rates",
+  "导入稿件": "Open file",
+  "印刷预览": "Print preview",
+  "正在读取示例": "Loading sample",
+  "示例": "Sample",
+  "上一页": "Previous page",
+  "下一页": "Next page",
+  "辅助线": "Guides",
+  "裁后效果": "Trim preview",
+  "稿件与印刷辅助线": "Artwork with print guides",
+  "正在读取稿件…": "Reading artwork…",
+  "出血线": "Bleed",
+  "裁切线": "Trim",
+  "安全线": "Safe area",
+  "按订单裁切模拟，不含机器偏移": "Simulated trim, no press shift",
+  "缩小": "Zoom out",
+  "重置缩放": "Reset zoom",
+  "放大": "Zoom in",
+  "适应画布": "Fit to view",
+  "拖入 PDF、JPG 或 PNG 替换稿件": "Drop a PDF, JPG or PNG here to replace the artwork",
+  "松开以检查稿件": "Drop to check this file",
+  "印刷规格": "Print specs",
+  "交换宽高": "Swap sides",
+  "成品尺寸": "Trim size",
+  "名片": "Card",
+  "明信片": "Postcard",
+  "自定义": "Custom",
+  "宽度": "Width",
+  "高度": "Height",
+  "每边出血": "Bleed per side",
+  "安全边距": "Safe margin",
+  "最低分辨率": "Min. resolution",
+  "检稿结果": "Preflight",
+  "检查范围": "What we check",
+  "补充修稿项": "Add a correction",
+  "如：替换客户提供的标志": "e.g. Replace the logo",
+  "补充说明": "Correction details",
+  "补充工时": "Extra minutes",
+  "分": "min",
+  "删除补充项": "Remove correction",
+  "预估修稿费": "Artwork fee",
+  "生成客户确认单": "Create client proof",
+  "门店与计价设置": "Shop & rates",
+  "关闭": "Close",
+  "门店名称": "Shop name",
+  "在客户确认单上显示": "Shown on client proofs",
+  "币种": "Currency",
+  "人民币 ¥": "CNY ¥",
+  "美元 $": "USD $",
+  "欧元 €": "EUR €",
+  "英镑 £": "GBP £",
+  "港币 HK$": "HKD HK$",
+  "每小时单价": "Hourly rate",
+  "最低收费": "Minimum fee",
+  "免费时长（分钟）": "Free minutes",
+  "计费步长（分钟）": "Billing interval (min)",
+  "首次使用为示例价格。扣除免费时长后，按步长向上取整，有计费工时才应用最低收费。币种只改变标识，金额不换算。设置保存在当前浏览器。": "These are sample rates. We subtract free minutes, then round up to the next billing interval. The minimum applies only to billable work. Changing currency does not convert amounts. Rates are saved in this browser.",
+  "恢复示例值": "Reset sample rates",
+  "保存设置": "Save rates",
+  "检查范围与使用说明": "How TrimQuote works",
+  "按订单逐页核对": "Check one page at a time",
+  "导入 60 MB 内的 PDF、JPG 或 PNG。输入印店要求的成品宽高、单边出血和安全边距。多页 PDF 可翻页，每页单独报价。文件名后的短稿号由文件内容生成，便于核对同名版本，不代表签名或已批准。切换稿件、页面或规格会重新检查并重置工时。": "Open a PDF, JPG or PNG up to 60 MB. Enter the finished size, bleed per side and safe margin from the print order. For a multi-page PDF, review and quote each page separately. The short file ID helps tell versions apart. It cannot verify approval. Opening another file, turning a page or editing print specs resets the estimates and notes.",
+  "在图上看哪里会被裁掉": "Preview the trim",
+  "外侧红线是要求的出血边界，蓝紫线是成品边，内侧绿虚线是安全线。斜纹区表示缺少的画面，红框标出可能压线的文字。点击图例显隐辅助线，放大可拖动图稿。裁后效果按订单居中或按裁切框中心模拟。": "Red marks the requested bleed, purple marks the trim and the dashed green line marks the safe area. Hatching shows missing coverage. Red boxes flag text near the edge. Toggle guides below the artwork or zoom in and drag to pan. Trim preview centers the cut on the page or its TrimBox.",
+  "店员决定修什么、收多少": "Choose what to fix",
+  "勾选要让客户处理的项目，修改右侧预估分钟。0 分钟只提示、不收费。确认单可取消「提供代修」，仅请客户重交文件。若需要客户提供清晰原图，无法靠修稿恢复细节。首次对真实来稿报价前请保存店内费率。疑似留白默认不计费，核实后再勾选。门店可补充说明，生成确认单后导出图片或复制文字。工具不修改原稿，也不会发送消息、收款或记录客户签字。": "Select the issues to show the client and enter your estimated minutes. Enter 0 to flag an issue at no charge. Check suspected white edges before including them. A low-resolution image may need a better original. Set your shop rates before quoting. Add a note if needed, then save a PNG or copy the text. Turn off Offer fixes to request a revised file only. TrimQuote never edits the original, sends messages, processes payments or records approval.",
+  "检查的局限": "What needs a human check",
+  "PDF 按可见页面和裁切框、出血框估算，成品容差 0.35 mm，出血容差 0.08 mm。抽样留白只作提示。图片按含出血尺寸等比铺满。仅估算可提取文字的边距与常规位图的有效 PPI，复杂透明组、蒙版、转曲文字、批注、套印、字体、颜色与刀模需人工检查。辅助预览不能替代生产打样。": "PDF estimates use the visible page, TrimBox and BleedBox. Tolerances are 0.35 mm for trim and 0.08 mm for bleed. Edge sampling can miss white gaps. Images are scaled to fill the bleed area. We estimate margins for extractable text and effective PPI for measurable bitmaps. Review masks, transparency, outlined text, annotations, overprint, fonts, colors and die lines separately. Always check a production proof.",
+  "离线运行": "Local processing",
+  "稿件只在浏览器内存中处理，关闭页面即释放。语言偏好、手动保存的门店名称和费率保存在本机。页头分享按钮仅复制公开示例链接。若浏览器禁用本地存储，设置仅当次有效。建议使用新版 Chrome。": "Files stay in browser memory until you close the page. The browser can remember your language, shop name and rates. The link button copies only the public demo URL. If storage is blocked, preferences last for this session. For best results use a recent version of Chrome.",
+  "重新打开示例": "Reopen sample",
+  "下载示例 PDF": "Get sample PDF",
+  "TrimQuote 1.1.0 · 开源许可": "TrimQuote 1.1.0 · Third-party licenses",
+  "客户确认单": "Client proof",
+  "客户确认单预览": "Client proof preview",
+  "附稿件预览": "Show artwork",
+  "提供代修": "Offer fixes",
+  "复制文字": "Copy text",
+  "保存图片": "Save PNG",
+  "确认单文字": "Client proof text",
+  "分享示例": "Share the demo",
+  "复制下方链接，仅含示例稿件": "Copy this link to share just the sample",
+  "如何检查 PDF 出血和白边": "How to check PDF bleed and white edges"
+}
+;
+  const texts=new Map(),bindings=[];
+  const root='https://lau2026.github.io/trimquote/',key='trimquote.ui.1';
+  for(const pair of Object.entries(pairs))for(const s of pair)texts.set(s,pair);
+  const bind=(node,prop)=>{
+    const value=node[prop],pair=texts.get(value.trim());
+    if(pair)bindings.push([node,prop,pair,value.slice(0,value.indexOf(value.trim())),value.slice(value.trimEnd().length)]);
+  };
+  const tree=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(tree.nextNode()){
+    const n=tree.currentNode;
+    if(!n.parentElement.matches('script,style,pre,#language,#fileTitle,#billTitle'))bind(n,'nodeValue');
+  }
+  for(const el of document.querySelectorAll('[aria-label],[placeholder],[title]')){
+    if(el.id==='language')continue;
+    for(const a of ['aria-label','placeholder','title'])if(el.hasAttribute(a))bind(el.getAttributeNode(a),'value');
+  }
+  const title=document.querySelector('title'),desc=document.querySelector('meta[name=description]');
+  bind(title,'textContent');bind(desc,'content');
+  const picker=document.querySelector('#language');
+  let code;
+  function apply(next){
+    code=next;
+    const en=next==='en';
+    document.documentElement.lang=en?'en':'zh-CN';
+    for(const [node,prop,pair,before,after] of bindings)node[prop]=before+pair[en?1:0]+after;
+    picker.lang=en?'zh-CN':'en';picker.textContent=en?'中文':'English';
+    picker.title=en?'切换到中文':'Switch to English';picker.setAttribute('aria-label',picker.title);
+    picker.href=root+(en?'zh/':'en/');
+  }
+  const route=document.documentElement.dataset.locale;
+  let saved;
+  try{saved=localStorage.getItem(key)}catch{}
+  const auto=/^zh(?:-|$)/i.test(navigator.language||'')?'zh':'en';
+  apply(['zh','en'].includes(route)?route:['zh','en'].includes(saved)?saved:auto);
+  return {
+    get code(){return code},
+    url:()=>root+code+'/',
+    toggle(){
+      apply(code==='zh'?'en':'zh');
+      try{localStorage.setItem(key,code)}catch{}
+      if(route&&location.href.startsWith(root)){
+        try{history.replaceState(null,'',this.url())}catch{}
+      }
+    }
+  };
+})();
+function uiText(zh,en){return appLocale.code==='en'?en:zh}
+</script>
+<script type="module" src="../assets/pdf-2221020ea5.js"></script>
+<script type="module" src="../assets/trimquote-661040999d.js"></script>
+</body></html>
